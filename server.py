@@ -103,6 +103,7 @@ async def file_health_check():
             return {"status": "LLM Error", "files": [], "response": response}
 
     files_id = rag.get_doc_id()
+    files_id = files_id or []
 
     if len(files) != len(files_id):
         return {
